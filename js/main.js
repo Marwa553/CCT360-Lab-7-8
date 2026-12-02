@@ -88,6 +88,34 @@ function cardHTML(item) {
 // Display all menu cards
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
+// Store the IDs of saved menu items
+const savedItems = new Set();
+const savedCount = document.querySelector("#savedCount");
+
+// Handle Save and Saved button clicks
+tourList.addEventListener("click", function (event) {
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+        return;
+    }
+
+    const id = Number(button.dataset.id);
+
+    if (savedItems.has(id)) {
+        savedItems.delete(id);
+        button.classList.remove("is-saved");
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+    } else {
+        savedItems.add(id);
+        button.classList.add("is-saved");
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+    }
+
+    savedCount.textContent = savedItems.size;
+});
 // PART D: FILTER AND SEARCH
 // - Two state variables: activeCategory and query.
 // - One update() function: filter the items, draw them, update #count.
