@@ -1,3 +1,5 @@
+// I used ChatGPT for JavaScript assistance, understanding
+// the code, and checking for errors.
 // Lab 7: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
 
@@ -8,7 +10,40 @@
 //   and update aria-expanded.
 // - Dark mode button (#themeBtn): switch data-bs-theme on <html>
 //   between "light" and "dark", change its text, and update aria-pressed.
+// Change the page heading
+const pageTitle = document.querySelector("#pageTitle");
+pageTitle.textContent = "Campus Cafe - Food & Drinks";
 
+// Select the welcome note and its button
+const note = document.querySelector("#note");
+const noteBtn = document.querySelector("#noteBtn");
+
+// Show or hide the welcome note
+noteBtn.addEventListener("click", function () {
+    const isHidden = note.classList.toggle("d-none");
+
+    noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+    noteBtn.setAttribute("aria-expanded", String(!isHidden));
+});
+
+// Select the theme button and HTML element
+const themeBtn = document.querySelector("#themeBtn");
+const html = document.documentElement;
+
+// Switch between light and dark mode
+themeBtn.addEventListener("click", function () {
+    const isDark = html.getAttribute("data-bs-theme") === "dark";
+
+    if (isDark) {
+        html.setAttribute("data-bs-theme", "light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+    } else {
+        html.setAttribute("data-bs-theme", "dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+    }
+});
 // PART C: CARDS FROM THE ARRAY
 // - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 // - cardHTML(item): returns the HTML for one card
